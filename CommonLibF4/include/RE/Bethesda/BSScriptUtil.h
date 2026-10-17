@@ -566,7 +566,9 @@ namespace RE::BSScript
 				return false;
 			}
 
-			a_var = std::move(object);
+			// FindBoundObject can return an object of a derived script type; the
+			// value must carry the declared type T or the VM rejects the assignment.
+			a_var.SetObject(std::move(object), typeInfo.get());
 			return true;
 		}();
 
@@ -613,7 +615,7 @@ namespace RE::BSScript
 				return false;
 			}
 
-			a_var = std::move(object);
+			a_var.SetObject(std::move(object), *typeInfo);
 			return true;
 		}();
 

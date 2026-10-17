@@ -61,6 +61,12 @@ namespace RE
 
 			Variable& operator=(BSTSmartPointer<Object> a_object);
 
+			// Stores the object under a declared type instead of its own script type.
+			// The VM compares variable types exactly when it assigns a value, so a
+			// bound object of a derived script (Actor, a creature script, ...) must be
+			// typed as the base the script expects (e.g. ObjectReference).
+			Variable& SetObject(BSTSmartPointer<Object> a_object, TypeInfo a_type);
+
 			Variable& operator=(BSFixedString a_string)
 			{
 				reset();

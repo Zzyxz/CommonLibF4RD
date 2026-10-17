@@ -21,6 +21,20 @@ namespace RE::BSScript
 		return *this;
 	}
 
+	Variable& Variable::SetObject(BSTSmartPointer<Object> a_object, TypeInfo a_type)
+	{
+		reset();
+		if (a_object) {
+			value.o = std::move(a_object);
+			varType = std::move(a_type);
+		} else {
+			assert(false);
+		}
+
+		assert(is<Object>());
+		return *this;
+	}
+
 	Variable& Variable::operator=(BSTSmartPointer<Struct> a_struct)
 	{
 		reset();
