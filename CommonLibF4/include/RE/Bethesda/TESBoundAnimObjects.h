@@ -384,9 +384,9 @@ namespace RE
 
 		[[nodiscard]] bool ContainsKeyword(std::string_view a_editorID) const;
 
-		[[nodiscard]] static BSTHashMap<const TESNPC*, BSTArray<BGSHeadPart*>>& GetAlternateHeadPartListMap()
+		[[nodiscard]] static BSTHashMap<const TESNPC*, BSTArray<BGSHeadPart*>*>& GetAlternateHeadPartListMap()
 		{
-			REL::Relocation<BSTHashMap<const TESNPC*, BSTArray<BGSHeadPart*>>*> map{ REL::ID(1306546, 2662364), -0x8 };
+			REL::Relocation<BSTHashMap<const TESNPC*, BSTArray<BGSHeadPart*>*>*> map{ REL::ID(1306546, 2662364), -0x8 };
 			return *map;
 		}
 
@@ -402,8 +402,8 @@ namespace RE
 			if (a_alternate && UsingAlternateHeadPartList()) {
 				auto& map = GetAlternateHeadPartListMap();
 				const auto it = map.find(this);
-				if (it != map.end()) {
-					return { it->second.data(), it->second.size() };
+				if (it != map.end() && it->second) {
+					return { it->second->data(), it->second->size() };
 				} else {
 					return {};
 				}
