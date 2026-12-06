@@ -31,12 +31,16 @@ namespace REL::detail
 		std::size_t offset{};
 		while (offset < a_code.size()) {
 			ZydisDecodedInstruction instruction{};
-			if (ZYAN_FAILED(ZydisDecoderDecodeInstruction(
-					std::addressof(decoder),
-					nullptr,
-					a_code.data() + offset,
-					a_code.size() - offset,
-					std::addressof(instruction))) ||
+			const auto status = ZydisDecoderDecodeInstruction(
+				std::addressof(decoder),
+				nullptr,
+				a_code.data() + offset,
+				a_code.size() - offset,
+				std::addressof(instruction));
+			if (status == ZYDIS_STATUS_NO_MORE_DATA) {
+				break;
+			}
+			if (ZYAN_FAILED(status) ||
 				instruction.length == 0 || instruction.length > a_code.size() - offset) {
 				return false;
 			}
