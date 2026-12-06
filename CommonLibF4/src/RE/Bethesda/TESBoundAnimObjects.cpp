@@ -30,8 +30,12 @@ namespace RE
 	bool TESNPC::UsingAlternateHeadPartList() const
 	{
 		if (const auto player = PlayerCharacter::GetSingleton(); IsPlayer() && player) {
+			if (!player->charGenRace || player->charGenRace == formRace) {
+				return false;
+			}
 			const auto& map = GetAlternateHeadPartListMap();
-			return player->charGenRace && player->charGenRace != formRace && map.contains(player->GetNPC());
+			const auto it = map.find(player->GetNPC());
+			return it != map.end() && it->second;
 		} else {
 			return originalRace && originalRace != formRace;
 		}
