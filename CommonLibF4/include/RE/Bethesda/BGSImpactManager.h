@@ -16,7 +16,7 @@ namespace RE
 
 		[[nodiscard]] static BGSImpactManager* GetSingleton()
 		{
-			static REL::Relocation<BGSImpactManager**> singleton{ REL::ID(73076, 4799276) };
+			static REL::Relocation<BGSImpactManager**> singleton{ REL::ID(73076, 2691983, 4799276) };
 			return *singleton;
 		}
 
